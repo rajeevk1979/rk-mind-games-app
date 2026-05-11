@@ -3,6 +3,7 @@ const cells = document.querySelectorAll('.cell');
 const statusDisplay = document.getElementById('status');
 const resetBtn = document.getElementById('resetBtn');
 const modeSelect = document.getElementById('gameMode');
+const difficultySelect = document.getElementById('aiDifficulty');
 
 let gameActive = true;
 let currentPlayer = "X";
@@ -92,12 +93,29 @@ function resetGame() {
     });
 }
 
-// AI Logic - Minimax Algorithm
+// AI Logic
 function aiMove() {
-    const bestMove = minimax(gameState, "O").index;
-    const cell = document.querySelector(`.cell[data-index="${bestMove}"]`);
-    updateCell(cell, bestMove);
+    const difficulty = difficultySelect.value;
+    let moveIndex;
+
+    if (difficulty === 'beginner') {
+        moveIndex = getRandomMove();
+    } else if (difficulty === 'intermediate') {
+        // 50% chance to make a mistake, 50% chance to play optimally
+        moveIndex = Math.random() < 0.5 ? getRandomMove() : minimax(gameState, "O").index;
+    } else {
+        // Expert: Always optimal
+        moveIndex = minimax(gameState, "O").index;
+    }
+
+    const cell = document.querySelector(`.cell[data-index="${moveIndex}"]`);
+    updateCell(cell, moveIndex);
     checkResult();
+}
+
+function getRandomMove() {
+    const availSpots = gameState.map((val, idx) => val === "" ? idx : null).filter(val => val !== null);
+    return availSpots[Math.floor(Math.random() * availSpots.length)];
 }
 
 function minimax(newBoard, player) {
@@ -153,3 +171,4 @@ function checkWin(board, player) {
 cells.forEach(cell => cell.addEventListener('click', handleCellClick));
 resetBtn.addEventListener('click', resetGame);
 modeSelect.addEventListener('change', resetGame);
+difficultySelect.addEventListener('change', resetGame);
