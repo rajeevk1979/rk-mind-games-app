@@ -3,44 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic-Tac-Toe Master</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Mind Games</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+        .game-list {
+            list-style: none;
+            padding: 0;
+        }
+        .game-list li {
+            margin: 10px 0;
+        }
+        .game-list a {
+            display: inline-block;
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #3498db;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .game-list a:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+    </style>
 </head>
 <body>
     <div class="container">
-        <h1>Tic-Tac-Toe</h1>
-        
-        <div class="game-controls">
-            <label for="gameMode">Game Mode:</label>
-            <select id="gameMode">
-                <option value="pvp">Player vs Player</option>
-                <option value="pve">Player vs AI</option>
-            </select>
-
-            <label for="aiDifficulty" style="margin-left: 10px;">AI Difficulty:</label>
-            <select id="aiDifficulty">
-                <option value="beginner">Beginner</option>
-                <option value="intermediate">Intermediate</option>
-                <option value="expert">Expert</option>
-            </select>
-        </div>
-
-        <div class="status" id="status">Player X's Turn</div>
-
-        <div class="board" id="board">
-            <div class="cell" data-index="0"></div>
-            <div class="cell" data-index="1"></div>
-            <div class="cell" data-index="2"></div>
-            <div class="cell" data-index="3"></div>
-            <div class="cell" data-index="4"></div>
-            <div class="cell" data-index="5"></div>
-            <div class="cell" data-index="6"></div>
-            <div class="cell" data-index="7"></div>
-            <div class="cell" data-index="8"></div>
-        </div>
-
-        <button id="resetBtn">Reset Game</button>
+        <h1>Mind Games</h1>
+        <ul class="game-list">
+            <li><a href="tictactoe.html">Tic-Tac-Toe</a></li>
+            <li><a href="tetris.html">Tetris</a></li>
+            <li><a href="pacman.html">Pacman</a></li>
+        </ul>
     </div>
-    <script src="script.js"></script>
 </body>
 </html>
