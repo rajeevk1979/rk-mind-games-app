@@ -25,7 +25,9 @@ Building a classic Tetris game using HTML5 Canvas, keeping the root directory cl
 - [x] Implement Hold Piece functionality.
 - [x] Implement Next Piece preview.
 - [x] Add Line Clearing logic with scoring/level progression.
-- [x] Add Pause/Resume and Game Over modal with Restart.
+- [x] Implement Start New Game / Reset functionality.
+- [x] Implement Pause / Resume functionality.
+- [x] Implement End Game / Game Over state with modal.
 - [x] Implement High Score persistence via `localStorage`.
 
 ## Phase 5: Controls, Styling & Polish
@@ -35,4 +37,4 @@ Building a classic Tetris game using HTML5 Canvas, keeping the root directory cl
 - [x] Test edge cases and fix bugs.
 
 ## Status
-✅ All planned features have been successfully implemented and committed.
+✅ All planned features have been successfully implemented and committed. Game state controls (Start, Pause, Reset, End) are fully functional and integrated into the UI.
