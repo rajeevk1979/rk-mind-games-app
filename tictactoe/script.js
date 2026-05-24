@@ -172,3 +172,13 @@ cells.forEach(cell => cell.addEventListener('click', handleCellClick));
 resetBtn.addEventListener('click', resetGame);
 modeSelect.addEventListener('change', resetGame);
 difficultySelect.addEventListener('change', resetGame);
+
+// Personalized welcome logic
+function displayWelcomeMessage() {
+    const savedName = localStorage.getItem('game-username') || 'Player';
+    const welcomeEl = document.getElementById('welcome-message');
+    if (welcomeEl) {
+        welcomeEl.innerHTML = `Welcome, <strong>${savedName}</strong>! Ready to beat the AI?`;
+    }
+}
+displayWelcomeMessage();

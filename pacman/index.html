@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacman - Classic Arcade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Left Sidebar: Controls & Actions -->
+        <div class="side-panel left">
+            <div class="info-box back-panel">
+                <a href="../index.html" class="back-btn">← Home</a>
+            </div>
+            
+            <div class="info-box menu-panel">
+                <h3>Menu</h3>
+                <button id="new-game-btn" class="menu-btn">New Game</button>
+                <button id="pause-btn" class="menu-btn">Pause</button>
+                <button id="end-game-btn" class="menu-btn">End Game</button>
+                <button id="leaderboard-btn" class="menu-btn">Top 10</button>
+            </div>
+
+            <!-- Audio Synthesizer Controls -->
+            <div class="info-box audio-panel">
+                <h3>Audio</h3>
+                <button id="audio-toggle-btn" class="menu-btn sound-btn">Music: ON</button>
+                <div class="volume-slider-container">
+                    <label for="volume-slider">Volume</label>
+                    <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" />
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>Controls</h3>
+                <ul class="control-list">
+                    <li>← ↑ → ↓</li>
+                    <li>W A S D</li>
+                    <li>Move Pacman</li>
+                    <li>P : Pause</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Center: Game Board & Overlays -->
+        <div class="main-board">
+            <div id="welcome-message" class="personalized-welcome">Welcome, Player!</div>
+            <canvas id="board" width="380" height="440"></canvas>
+
+            <!-- Modal: Game Over -->
+            <div id="game-over" class="modal hidden">
+                <h2>Game Over</h2>
+                <p>Score: <span id="final-score">0</span></p>
+                <button id="restart-btn">Play Again</button>
+            </div>
+
+            <!-- Modal: Paused -->
+            <div id="pause-screen" class="modal hidden">
+                <h2>Paused</h2>
+                <button id="resume-btn">Resume</button>
+            </div>
+
+            <!-- Modal: Leaderboard Overlay -->
+            <div id="leaderboard-screen" class="modal hidden">
+                <h2>Top 10 Scores</h2>
+                <div class="table-container">
+                    <table id="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Name</th>
+                                <th>Score</th>
+                                <th>Level</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <button id="close-leaderboard-btn">Close</button>
+            </div>
+        </div>
+
+        <!-- Right Sidebar: Stats -->
+        <div class="side-panel right">
+            <div class="info-box">
+                <h3>Score</h3>
+                <p id="score">0</p>
+            </div>
+            <div class="info-box">
+                <h3>High Score</h3>
+                <p id="high-score">0</p>
+            </div>
+            <div class="info-box">
+                <h3>Level</h3>
+                <p id="level">1</p>
+            </div>
+            <div class="info-box">
+                <h3>Lives</h3>
+                <div id="lives-container" class="lives-box">
+                    <!-- Dynamic life icons -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

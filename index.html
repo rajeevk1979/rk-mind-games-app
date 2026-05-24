@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mind Games</title>
+    <title>Arcade Games</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -17,12 +17,15 @@
         .container {
             text-align: center;
             background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 90%;
         }
         h1 {
             color: #2c3e50;
+            margin-top: 0.5rem;
             margin-bottom: 1.5rem;
         }
         .game-list {
@@ -30,31 +33,181 @@
             padding: 0;
         }
         .game-list li {
-            margin: 10px 0;
+            margin: 15px 0;
         }
         .game-list a {
-            display: inline-block;
+            display: block;
             text-decoration: none;
             color: #ffffff;
             background-color: #3498db;
             padding: 12px 24px;
             border-radius: 5px;
             font-size: 1.1rem;
+            font-weight: 600;
             transition: background-color 0.3s ease, transform 0.2s ease;
         }
         .game-list a:hover {
             background-color: #2980b9;
             transform: translateY(-2px);
         }
+
+        /* User greeting styles */
+        .user-greeting-box {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: #2c3e50;
+            font-weight: 500;
+            background-color: #eef2f7;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        .edit-btn {
+            background: none;
+            border: none;
+            color: #3498db;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.85rem;
+            font-family: inherit;
+            padding: 0;
+        }
+        .edit-btn:hover {
+            color: #2980b9;
+        }
+        
+        /* Modal overlay styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        .modal-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+        .modal-card h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .modal-card p {
+            color: #555;
+        }
+        .modal-card input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            margin: 1.5rem 0;
+            text-align: center;
+            outline: none;
+        }
+        .modal-card input:focus {
+            border-color: #3498db;
+        }
+        .modal-card button {
+            padding: 12px;
+            font-size: 1rem;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .modal-card button:hover {
+            background: #2980b9;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Mind Games</h1>
+        <div class="user-greeting-box">
+            <span id="userGreeting"></span>
+            <button id="editNameBtn" class="edit-btn">(Edit)</button>
+        </div>
+        <h1>Arcade Games</h1>
         <ul class="game-list">
-            <li><a href="tictactoe.html">Tic-Tac-Toe</a></li>
+            <li><a href="tictactoe/index.html">Tic-Tac-Toe</a></li>
             <li><a href="tetris/index.html">Tetris</a></li>
+            <li><a href="pacman/index.html">Pacman</a></li>
+            <li><a href="roadmaster/index.html">Roadmaster</a></li>
         </ul>
     </div>
+
+    <!-- Name Input Modal -->
+    <div id="nameModal" class="modal-overlay">
+        <div class="modal-card">
+            <h2>Welcome! 🎮</h2>
+            <p>Please enter your name to start playing:</p>
+            <input type="text" id="usernameInput" maxlength="15" placeholder="Your Name" />
+            <button id="saveNameBtn">Save & Enter</button>
+        </div>
+    </div>
+
+    <script>
+        const nameModal = document.getElementById('nameModal');
+        const usernameInput = document.getElementById('usernameInput');
+        const saveNameBtn = document.getElementById('saveNameBtn');
+        const userGreetingBox = document.querySelector('.user-greeting-box');
+        const userGreeting = document.getElementById('userGreeting');
+        const editNameBtn = document.getElementById('editNameBtn');
+
+        function checkUsername() {
+            const savedName = localStorage.getItem('game-username');
+            if (savedName) {
+                nameModal.style.display = 'none';
+                userGreeting.innerHTML = `Welcome back, <strong>${savedName}</strong>! 🎮`;
+                userGreetingBox.style.display = 'flex';
+            } else {
+                nameModal.style.display = 'flex';
+                userGreetingBox.style.display = 'none';
+            }
+        }
+
+        saveNameBtn.addEventListener('click', () => {
+            const name = usernameInput.value.trim();
+            if (name) {
+                localStorage.setItem('game-username', name);
+                checkUsername();
+            } else {
+                alert('Please enter a valid name.');
+            }
+        });
+
+        usernameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                saveNameBtn.click();
+            }
+        });
+
+        editNameBtn.addEventListener('click', () => {
+            localStorage.removeItem('game-username');
+            usernameInput.value = '';
+            checkUsername();
+        });
+
+        window.onload = checkUsername;
+    </script>
 </body>
 </html>
